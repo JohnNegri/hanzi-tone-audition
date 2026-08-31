@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin tone audition</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+    max-width: 46rem; margin: 0 auto; padding: 1.25rem;
+    background: Canvas; color: CanvasText;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+  p { margin: .5rem 0; }
+  .lede { margin-bottom: 1rem; }
+  fieldset {
+    border: 1px solid GrayText; border-radius: 8px;
+    margin: 0 0 1.25rem; padding: .9rem 1rem;
+  }
+  legend { font-weight: 700; padding: 0 .35rem; }
+  .clip-head { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .hz { font-size: 2rem; line-height: 1; vertical-align: -.15rem; }
+  .pinyin { font-weight: 700; }
+  audio { width: 100%; max-width: 24rem; display: block; margin: .5rem 0 .8rem; }
+  .choices { margin: .35rem 0; }
+  .choices > span.q { font-weight: 600; display: inline-block; min-width: 9rem; }
+  .choices label { display: inline-block; margin: .1rem .9rem .1rem 0; white-space: nowrap; }
+  .notes label { display: block; font-weight: 600; margin-top: .5rem; }
+  textarea, input[type="text"] {
+    font: inherit; width: 100%; max-width: 34rem;
+    padding: .35rem .45rem; border: 1px solid GrayText; border-radius: 4px;
+    background: Field; color: FieldText;
+  }
+  textarea { min-height: 2.6rem; }
+  #summary { min-height: 15rem; margin-top: .6rem; }
+  .req { font-weight: 400; color: GrayText; }
+  button {
+    font: inherit; padding: .55rem 1rem; margin: .3rem .5rem .3rem 0;
+    border: 1px solid ButtonText; border-radius: 6px;
+    background: ButtonFace; color: ButtonText; cursor: pointer;
+  }
+  a { color: LinkText; }
+  :focus { outline: 3px solid Highlight; outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  footer {
+    margin-top: 2rem; padding-top: 1rem; border-top: 1px solid GrayText;
+    font-size: .9rem;
+  }
+  .warn { border: 1px solid GrayText; border-radius: 6px; padding: .6rem .8rem; }
+  ul.sources { padding-left: 1.2rem; }
+  ul.sources li { margin: .25rem 0; }
+  @media (max-width: 30rem) {
+    body { padding: .9rem; }
+    .choices > span.q { min-width: 0; display: block; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Mandarin tone audition</h1>
+
+<p class="lede">
+  Below are <strong>five real Mandarin recordings</strong> (native speakers, from
+  Lingua Libre / Wikimedia Commons). We are evaluating whether each one is a good
+  <strong>exemplar for teaching lexical tone</strong> to a learner. Please listen
+  and judge the <em>sound</em> — you are <strong>not</strong> checking file
+  formats, metadata, or Pinyin spelling.
+</p>
+
+<p>For each clip, judge three things independently:</p>
+<ol>
+  <li><strong>Identity</strong> — is the intended Mandarin word actually being spoken?</li>
+  <li><strong>Tone</strong> — is the expected lexical tone clearly and naturally realised?</li>
+  <li><strong>Teaching suitability</strong> — would you use <em>this exact recording</em>
+    to show a learner what that tone sounds like? (A recording can be correct but
+    still a poor exemplar — rushed, list-intonation, background noise, clipped
+    onset, a trailing breath, strong regional colour, etc.)</li>
+</ol>
+
+<p><strong>Result</strong> is one of:
+  <strong>CLEAR</strong> (intended word, expected tone plainly and naturally
+  realised, clean enough to teach from) ·
+  <strong>QUESTIONABLE</strong> (usable Mandarin but something is off for
+  teaching) ·
+  <strong>REJECT</strong> (wrong word, wrong/unclear tone, a pronunciation
+  problem, or unusable audio).
+  <strong>Suitable for tone training</strong> is a separate yes/no.</p>
+
+<form id="audition">
+
+  <fieldset>
+    <legend>About you (the auditor)</legend>
+    <p>
+      <label for="auditor-label">Label / initials
+        <span class="req">(required — no personal details)</span></label><br>
+      <input type="text" id="auditor-label" name="auditor-label" autocomplete="off"
+             required maxlength="40">
+    </p>
+    <p>
+      <label for="auditor-competency">Competency
+        <span class="req">(required — why you can judge Mandarin tone, e.g.
+        &ldquo;native Mandarin speaker&rdquo;, &ldquo;fluent Mandarin speaker&rdquo;,
+        &ldquo;qualified Mandarin teacher&rdquo;)</span></label><br>
+      <input type="text" id="auditor-competency" name="auditor-competency"
+             autocomplete="off" required maxlength="120">
+    </p>
+  </fieldset>
+
+  <!-- CLIP TEMPLATE repeated 5x -->
+  <fieldset data-letter="A" data-hz="東" data-pinyin="dōng" data-tone="Tone 1">
+    <legend>Clip A</legend>
+    <p class="clip-head">
+      <span class="hz" lang="zh">東</span>
+      <span class="pinyin">dōng</span> — expected: <strong>Tone 1 — high / level</strong>
+    </p>
+    <audio controls preload="none" src="clips/dong-6771.wav"
+           aria-label="Clip A: recording of 東 dōng, expected Tone 1"></audio>
+    <div class="choices" role="radiogroup" aria-label="Clip A result">
+      <span class="q" id="A-result-q">Result:</span>
+      <label><input type="radio" name="A-result" value="CLEAR" required> CLEAR</label>
+      <label><input type="radio" name="A-result" value="QUESTIONABLE"> QUESTIONABLE</label>
+      <label><input type="radio" name="A-result" value="REJECT"> REJECT</label>
+    </div>
+    <div class="choices" role="radiogroup" aria-label="Clip A suitable for tone training">
+      <span class="q" id="A-suit-q">Suitable for tone training:</span>
+      <label><input type="radio" name="A-suit" value="YES" required> YES</label>
+      <label><input type="radio" name="A-suit" value="NO"> NO</label>
+    </div>
+    <div class="notes">
+      <label for="A-notes">Notes (optional)</label>
+      <textarea id="A-notes" name="A-notes" maxlength="500"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset data-letter="B" data-hz="牌" data-pinyin="pái" data-tone="Tone 2">
+    <legend>Clip B</legend>
+    <p class="clip-head">
+      <span class="hz" lang="zh">牌</span>
+      <span class="pinyin">pái</span> — expected: <strong>Tone 2 — rising</strong>
+    </p>
+    <audio controls preload="none" src="clips/pai-724c.wav"
+           aria-label="Clip B: recording of 牌 pái, expected Tone 2"></audio>
+    <div class="choices" role="radiogroup" aria-label="Clip B result">
+      <span class="q" id="B-result-q">Result:</span>
+      <label><input type="radio" name="B-result" value="CLEAR" required> CLEAR</label>
+      <label><input type="radio" name="B-result" value="QUESTIONABLE"> QUESTIONABLE</label>
+      <label><input type="radio" name="B-result" value="REJECT"> REJECT</label>
+    </div>
+    <div class="choices" role="radiogroup" aria-label="Clip B suitable for tone training">
+      <span class="q" id="B-suit-q">Suitable for tone training:</span>
+      <label><input type="radio" name="B-suit" value="YES" required> YES</label>
+      <label><input type="radio" name="B-suit" value="NO"> NO</label>
+    </div>
+    <div class="notes">
+      <label for="B-notes">Notes (optional)</label>
+      <textarea id="B-notes" name="B-notes" maxlength="500"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset data-letter="C" data-hz="白" data-pinyin="bái" data-tone="Tone 2">
+    <legend>Clip C</legend>
+    <p class="clip-head">
+      <span class="hz" lang="zh">白</span>
+      <span class="pinyin">bái</span> — expected: <strong>Tone 2 — rising</strong>
+    </p>
+    <audio controls preload="none" src="clips/bai-767d.wav"
+           aria-label="Clip C: recording of 白 bái, expected Tone 2"></audio>
+    <div class="choices" role="radiogroup" aria-label="Clip C result">
+      <span class="q" id="C-result-q">Result:</span>
+      <label><input type="radio" name="C-result" value="CLEAR" required> CLEAR</label>
+      <label><input type="radio" name="C-result" value="QUESTIONABLE"> QUESTIONABLE</label>
+      <label><input type="radio" name="C-result" value="REJECT"> REJECT</label>
+    </div>
+    <div class="choices" role="radiogroup" aria-label="Clip C suitable for tone training">
+      <span class="q" id="C-suit-q">Suitable for tone training:</span>
+      <label><input type="radio" name="C-suit" value="YES" required> YES</label>
+      <label><input type="radio" name="C-suit" value="NO"> NO</label>
+    </div>
+    <div class="notes">
+      <label for="C-notes">Notes (optional)</label>
+      <textarea id="C-notes" name="C-notes" maxlength="500"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset data-letter="D" data-hz="北" data-pinyin="běi" data-tone="Tone 3">
+    <legend>Clip D</legend>
+    <p class="clip-head">
+      <span class="hz" lang="zh">北</span>
+      <span class="pinyin">běi</span> — expected: <strong>Tone 3 — low / dipping</strong>
+    </p>
+    <audio controls preload="none" src="clips/bei-5317.wav"
+           aria-label="Clip D: recording of 北 běi, expected Tone 3"></audio>
+    <div class="choices" role="radiogroup" aria-label="Clip D result">
+      <span class="q" id="D-result-q">Result:</span>
+      <label><input type="radio" name="D-result" value="CLEAR" required> CLEAR</label>
+      <label><input type="radio" name="D-result" value="QUESTIONABLE"> QUESTIONABLE</label>
+      <label><input type="radio" name="D-result" value="REJECT"> REJECT</label>
+    </div>
+    <div class="choices" role="radiogroup" aria-label="Clip D suitable for tone training">
+      <span class="q" id="D-suit-q">Suitable for tone training:</span>
+      <label><input type="radio" name="D-suit" value="YES" required> YES</label>
+      <label><input type="radio" name="D-suit" value="NO"> NO</label>
+    </div>
+    <div class="notes">
+      <label for="D-notes">Notes (optional)</label>
+      <textarea id="D-notes" name="D-notes" maxlength="500"></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset data-letter="E" data-hz="万 (萬)" data-pinyin="wàn" data-tone="Tone 4">
+    <legend>Clip E</legend>
+    <p class="clip-head">
+      <span class="hz" lang="zh">万 (萬)</span>
+      <span class="pinyin">wàn</span> — expected: <strong>Tone 4 — falling</strong>
+    </p>
+    <audio controls preload="none" src="clips/wan-842c.wav"
+           aria-label="Clip E: recording of 万 wàn, expected Tone 4"></audio>
+    <div class="choices" role="radiogroup" aria-label="Clip E result">
+      <span class="q" id="E-result-q">Result:</span>
+      <label><input type="radio" name="E-result" value="CLEAR" required> CLEAR</label>
+      <label><input type="radio" name="E-result" value="QUESTIONABLE"> QUESTIONABLE</label>
+      <label><input type="radio" name="E-result" value="REJECT"> REJECT</label>
+    </div>
+    <div class="choices" role="radiogroup" aria-label="Clip E suitable for tone training">
+      <span class="q" id="E-suit-q">Suitable for tone training:</span>
+      <label><input type="radio" name="E-suit" value="YES" required> YES</label>
+      <label><input type="radio" name="E-suit" value="NO"> NO</label>
+    </div>
+    <div class="notes">
+      <label for="E-notes">Notes (optional)</label>
+      <textarea id="E-notes" name="E-notes" maxlength="500"></textarea>
+    </div>
+  </fieldset>
+
+  <h2>Send your answers back</h2>
+  <p>
+    This page does <strong>not</strong> submit anything anywhere. Press
+    <strong>Build summary</strong>, then copy the text below and send it back
+    (email / chat / paste). The text box is fully selectable even if the copy
+    button does not work.
+  </p>
+  <p>
+    <button type="button" id="build">Build summary</button>
+    <button type="button" id="copy">Copy to clipboard</button>
+  </p>
+  <p id="build-msg" role="status" aria-live="polite"></p>
+  <label for="summary"><strong>Summary (copy this):</strong></label>
+  <textarea id="summary" readonly aria-label="Generated summary to copy"></textarea>
+
+</form>
+
+<footer>
+  <h2>Recordings &amp; licence</h2>
+  <p>
+    The five recordings are from the
+    <a href="https://lingualibre.org/">Lingua Libre</a> project (Wikimedia
+    France), retrieved via Wikimedia Commons. Each is licensed
+    <strong>CC BY-SA 4.0</strong> — reuse requires <strong>attribution</strong>
+    and <strong>share-alike</strong>.
+  </p>
+  <ul class="sources">
+    <li>A · 東 dōng — <em>Jouketou</em> —
+      <a href="https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%9D%B1.wav">Wikimedia Commons</a>
+      — CC BY-SA 4.0</li>
+    <li>B · 牌 pái — <em>BlueCamille</em> —
+      <a href="https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-BlueCamille-%E7%89%8C.wav">Wikimedia Commons</a>
+      — CC BY-SA 4.0</li>
+    <li>C · 白 bái — <em>Luilui6666</em> —
+      <a href="https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%99%BD.wav">Wikimedia Commons</a>
+      — CC BY-SA 4.0</li>
+    <li>D · 北 běi — <em>Jouketou</em> —
+      <a href="https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E5%8C%97.wav">Wikimedia Commons</a>
+      — CC BY-SA 4.0</li>
+    <li>E · 万 wàn — <em>Jouketou</em> —
+      <a href="https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E4%B8%87.wav">Wikimedia Commons</a>
+      — CC BY-SA 4.0</li>
+  </ul>
+  <p class="warn">
+    <strong>Share-alike:</strong> anyone redistributing these clips — or a
+    derivative — must license the redistributed audio under CC BY-SA 4.0 (or a
+    compatible licence) and keep the attribution. Confirm this is acceptable for
+    your intended use before publishing. Full details: <code>ATTRIBUTION.md</code>.
+  </p>
+</footer>
+
+<script>
+  // JavaScript is used ONLY to assemble the plain-text summary. Audio playback,
+  // form controls, and the summary text box all work without it.
+  (function () {
+    var LETTERS = ["A", "B", "C", "D", "E"];
+    var form = document.getElementById("audition");
+    var out = document.getElementById("summary");
+    var msg = document.getElementById("build-msg");
+
+    function val(name) {
+      var el = form.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : "(not answered)";
+    }
+
+    function build() {
+      var label = (document.getElementById("auditor-label").value || "").trim() || "(blank)";
+      var comp = (document.getElementById("auditor-competency").value || "").trim() || "(blank)";
+      var lines = [];
+      lines.push("Auditor label: " + label);
+      lines.push("Competency: " + comp);
+      lines.push("");
+      LETTERS.forEach(function (L) {
+        var fs = form.querySelector('fieldset[data-letter="' + L + '"]');
+        var hz = fs.getAttribute("data-hz");
+        var py = fs.getAttribute("data-pinyin");
+        var tone = fs.getAttribute("data-tone");
+        var notes = (document.getElementById(L + "-notes").value || "").trim();
+        lines.push(L + " — " + hz + " " + py + " — " + tone);
+        lines.push("Result: " + val(L + "-result"));
+        lines.push("Suitable: " + val(L + "-suit"));
+        lines.push("Notes: " + (notes || "(none)"));
+        lines.push("");
+      });
+      out.value = lines.join("\n").replace(/\n+$/, "\n");
+      msg.textContent = "Summary built. Copy the text below and send it back.";
+    }
+
+    document.getElementById("build").addEventListener("click", build);
+
+    document.getElementById("copy").addEventListener("click", function () {
+      if (!out.value) build();
+      out.focus();
+      out.select();
+      var done = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(out.value);
+          done = true;
+        }
+      } catch (e) { /* fall through */ }
+      if (!done) {
+        try { done = document.execCommand("copy"); } catch (e) { done = false; }
+      }
+      msg.textContent = done
+        ? "Copied to clipboard."
+        : "Could not copy automatically — the text is selected; press Ctrl+C (or ⌘C).";
+    });
+  })();
+</script>
+
+</body>
+</html>
